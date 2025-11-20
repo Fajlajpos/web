@@ -1,7 +1,7 @@
-export type AppMode = 'CAFE' | 'RESTAURANT' | 'CLUB';
+export const MODES = {
+  CAFE: 'cafe',
+  RESTAURANT: 'restaurant',
+  CLUB: 'club',
+} as const;
 
-export const MODES: Record<string, AppMode> = {
-  CAFE: 'CAFE',
-  RESTAURANT: 'RESTAURANT',
-  CLUB: 'CLUB',
-};
+export type AppMode = typeof MODES[keyof typeof MODES] | null;

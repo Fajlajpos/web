@@ -29,36 +29,48 @@ export function getModeFromTime(date: Date = new Date()): AppMode {
 }
 
 export function getThemeVariables(mode: AppMode) {
+    if (!mode) {
+        return {
+            background: 'bg-zinc-900',
+            foreground: 'text-white',
+            primary: 'bg-zinc-800',
+            accent: 'text-gray-300',
+            grey: 'text-gray-500',
+            button: 'bg-amber-600 text-white hover:bg-amber-500 shadow-md',
+            overlay: 'bg-black/50',
+        };
+    }
+
     switch (mode) {
         case MODES.CAFE:
             return {
                 background: 'bg-white', // White Background
                 foreground: 'text-[#3E2723]', // Dark Coffee Brown
-                primary: 'bg-[#5D4037]', // Medium Brown
+                primary: 'bg-[#8D6E63]', // Warm Brown
                 accent: 'text-[#8D6E63]', // Warm Brown Accent
                 grey: 'text-[#757575]', // Grey for subtle elements
-                button: 'bg-[#3E2723] text-white hover:bg-[#4E342E] shadow-md',
+                button: 'bg-[#3E2723] text-white hover:bg-[#4E342E] shadow-lg hover:shadow-[#3E2723]/50',
                 overlay: 'bg-[#3E2723]/40',
             };
         case MODES.RESTAURANT:
             return {
-                background: 'bg-[#2C1810]', // Dark Chocolate Brown
+                background: 'bg-zinc-900', // Dark Background
                 foreground: 'text-[#F5F1E8]', // Cream
-                primary: 'bg-[#4E342E]', // Dark Brown
-                accent: 'text-[#A1887F]', // Warm Taupe
+                primary: 'bg-zinc-800', // Dark Grey
+                accent: 'text-amber-500', // Amber Accent
                 grey: 'text-[#424242]', // Dark Grey
-                button: 'bg-[#3E2723] text-white hover:bg-[#4E342E] shadow-md',
-                overlay: 'bg-[#2C1810]/40',
+                button: 'bg-amber-600 text-white hover:bg-amber-500 shadow-lg shadow-amber-600/50',
+                overlay: 'bg-zinc-900/40',
             };
         case MODES.CLUB:
             return {
-                background: 'bg-[#0D1117]', // Very Dark (Almost Black)
+                background: 'bg-zinc-950', // Very Dark
                 foreground: 'text-[#F5F1E8]', // Cream
-                primary: 'bg-[#1A1A1A]', // Dark Grey
-                accent: 'text-[#58A6FF]', // Bright Azure Blue
-                accentSecondary: 'text-[#79C0FF]', // Light Blue
+                primary: 'bg-zinc-900', // Dark Grey
+                accent: 'text-blue-400', // Bright Azure Blue
+                accentSecondary: 'text-cyan-400', // Light Blue
                 grey: 'text-[#8B949E]', // Medium Grey
-                button: 'bg-[#58A6FF] text-[#0D1117] hover:bg-[#79C0FF] shadow-lg shadow-[#58A6FF]/50',
+                button: 'bg-blue-500 text-white hover:bg-blue-400 shadow-lg shadow-blue-500/50',
                 overlay: 'bg-black/80',
             };
         default:
